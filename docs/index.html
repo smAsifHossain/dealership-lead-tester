@@ -3,92 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dealership-lead-tester</title>
+<title>Dealership Lead Tester</title>
 <meta name="description" content="A command-line tool that submits a test inquiry from a car dealership vehicle page and checks for the dealer's confirmation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>dealership-lead-tester</h1>
-<p class="by">S M Asif Hossain · <a href="https://github.com/smAsifHossain/dealership-lead-tester">source on GitHub</a></p>
+<header class="hero">
+  <h1>Dealership Lead Tester: Automated Test Inquiries on Car Dealer Websites</h1>
+  <p class="venue">Python · Playwright · December 2026</p>
+  <p class="authors"><a href="https://github.com/smAsifHossain">S M Asif Hossain</a></p>
+  <nav class="buttons">
+    <a class="btn" href="https://github.com/smAsifHossain/dealership-lead-tester"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Code</a>
+    <a class="btn" href="https://github.com/smAsifHossain/dealership-lead-tester#readme">README</a>
+    <a class="btn" href="https://github.com/smAsifHossain/dealership-lead-tester/tree/main/evidence">Evidence</a>
+    <a class="btn" href="#run">Run it</a>
+  </nav>
+</header>
 
-<p>A command-line tool that takes a car dealership's homepage URL, finds a new vehicle in its inventory, and submits a test inquiry from that vehicle's details page. It then checks whether the dealer's site confirmed the inquiry and saves screenshots of each step as evidence.</p>
-<p>There is no per-site code. The same rules run on every site, and the tool makes no AI or LLM calls. It is written in Python with Playwright.</p>
+<main>
+<section class="narrow">
+  <h2>Overview</h2>
+  <p>Dealership websites collect sales leads through inquiry forms on their vehicle pages, and those forms break in ways that are hard to notice: a script stops loading, a pop-up hides the button, or a thank-you message never appears. This project is a command-line tool that tests that path end to end. Given only a dealership's homepage URL, it finds the new-vehicle inventory, opens an in-stock vehicle's details page, submits a clearly marked test inquiry from that page, and reports whether the dealer's site confirmed it.</p>
+  <p>The tool is rule-based. It runs the same heuristics on every site, with no per-dealer code and no LLM calls at runtime. Each run saves step-by-step screenshots, a JSON record and the network requests produced by the submit, so every result can be checked afterwards.</p>
+  <blockquote>Across 31 real dealer websites, 23 confirmed the test inquiry. On 16 sites held out from development, 11 confirmed on the first run. The main obstacle was bot protection, which blocked 10 of the first 15 sites until the cause was diagnosed and fixed.</blockquote>
+</section>
 
-<h2>Results</h2>
-<p>I tested it on 31 real dealer websites, and 23 confirmed the inquiry. I used the first 15 sites while developing. The three holdout sets were sites I hadn't looked at, and each set was run once with the code as it was at that point. On those unseen sites, 11 of 16 confirmed on the first try.</p>
-<table>
-<tr><th>Set</th><th>Sites</th><th>Confirmed, first run</th><th>Confirmed, final</th></tr>
+<section>
+  <h2>Pipeline</h2>
+  <figure class="figure"><svg viewBox="0 0 898 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline from homepage URL to verified result"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs><text x="10" y="22" class="fl">Input: homepage URL only</text><rect x="10" y="40" width="128" height="62" rx="4" fill="#dbe9f6" stroke="#555"/><text x="74.0" y="66" text-anchor="middle" class="ft">Homepage</text><text x="74.0" y="85" text-anchor="middle" class="fs">banners, platform, ZIP</text><rect x="160" y="40" width="128" height="62" rx="4" fill="#dbe9f6" stroke="#555"/><text x="224.0" y="66" text-anchor="middle" class="ft">Inventory</text><text x="224.0" y="85" text-anchor="middle" class="fs">score links, fallbacks</text><line x1="138" y1="71.0" x2="158" y2="71.0" stroke="#555" marker-end="url(#ar)"/><rect x="310" y="40" width="128" height="62" rx="4" fill="#fde9cf" stroke="#555"/><text x="374.0" y="66" text-anchor="middle" class="ft">Vehicle page</text><text x="374.0" y="85" text-anchor="middle" class="fs">VIN + URL patterns</text><line x1="288" y1="71.0" x2="308" y2="71.0" stroke="#555" marker-end="url(#ar)"/><rect x="460" y="40" width="128" height="62" rx="4" fill="#fde9cf" stroke="#555"/><text x="524.0" y="66" text-anchor="middle" class="ft">Inquiry form</text><text x="524.0" y="85" text-anchor="middle" class="fs">button, modal, iframe</text><line x1="438" y1="71.0" x2="458" y2="71.0" stroke="#555" marker-end="url(#ar)"/><rect x="610" y="40" width="128" height="62" rx="4" fill="#f8d7e0" stroke="#555"/><text x="674.0" y="66" text-anchor="middle" class="ft">Fill + submit</text><text x="674.0" y="85" text-anchor="middle" class="fs">masks, dates, consent</text><line x1="588" y1="71.0" x2="608" y2="71.0" stroke="#555" marker-end="url(#ar)"/><rect x="760" y="40" width="128" height="62" rx="4" fill="#dcefd9" stroke="#555"/><text x="824.0" y="66" text-anchor="middle" class="ft">Verify</text><text x="824.0" y="85" text-anchor="middle" class="fs">message, page, iframe</text><line x1="738" y1="71.0" x2="758" y2="71.0" stroke="#555" marker-end="url(#ar)"/><line x1="824.0" y1="102" x2="824.0" y2="118" stroke="#555"/><line x1="79.83333333333333" y1="118" x2="824.0" y2="118" stroke="#555"/><line x1="818.1666666666666" y1="118" x2="824.0" y2="118" stroke="#555"/><line x1="79.83333333333333" y1="118" x2="79.83333333333333" y2="132" stroke="#555" marker-end="url(#ar)"/><rect x="10.0" y="134" width="139.66666666666666" height="30" rx="3" fill="#dcefd9" stroke="#999"/><text x="79.83333333333333" y="153" text-anchor="middle" class="fo">CONFIRMED</text><line x1="227.5" y1="118" x2="227.5" y2="132" stroke="#555" marker-end="url(#ar)"/><rect x="157.66666666666666" y="134" width="139.66666666666666" height="30" rx="3" fill="#f2f2f2" stroke="#999"/><text x="227.5" y="153" text-anchor="middle" class="fo">UNCONFIRMED</text><line x1="375.16666666666663" y1="118" x2="375.16666666666663" y2="132" stroke="#555" marker-end="url(#ar)"/><rect x="305.3333333333333" y="134" width="139.66666666666666" height="30" rx="3" fill="#f2f2f2" stroke="#999"/><text x="375.16666666666663" y="153" text-anchor="middle" class="fo">REJECTED</text><line x1="522.8333333333334" y1="118" x2="522.8333333333334" y2="132" stroke="#555" marker-end="url(#ar)"/><rect x="453.0" y="134" width="139.66666666666666" height="30" rx="3" fill="#f2f2f2" stroke="#999"/><text x="522.8333333333334" y="153" text-anchor="middle" class="fo">BLOCKED</text><line x1="670.5" y1="118" x2="670.5" y2="132" stroke="#555" marker-end="url(#ar)"/><rect x="600.6666666666666" y="134" width="139.66666666666666" height="30" rx="3" fill="#f2f2f2" stroke="#999"/><text x="670.5" y="153" text-anchor="middle" class="fo">NO FORM</text><line x1="818.1666666666666" y1="118" x2="818.1666666666666" y2="132" stroke="#555" marker-end="url(#ar)"/><rect x="748.3333333333333" y="134" width="139.66666666666666" height="30" rx="3" fill="#f2f2f2" stroke="#999"/><text x="818.1666666666666" y="153" text-anchor="middle" class="fo">ERROR</text><text x="10" y="184" class="fl">Output: one result per site + screenshots, JSON record and network log</text></svg></figure>
+</section>
+
+<section class="card">
+  <div class="card-title">Visual evidence: pages right after submitting</div>
+  <div class="grid">
+<figure><a href="assets/shots/www.folsomlakehonda.com.jpg"><img src="assets/shots/www.folsomlakehonda.com.jpg" alt="Page after submitting the inquiry on folsomlakehonda.com" loading="lazy"></a><figcaption><b>folsomlakehonda.com</b><br>Dealer eProcess: pop-up confirmation</figcaption></figure>
+<figure><a href="assets/shots/www.delrayhonda.com.jpg"><img src="assets/shots/www.delrayhonda.com.jpg" alt="Page after submitting the inquiry on delrayhonda.com" loading="lazy"></a><figcaption><b>delrayhonda.com</b><br>Dealer.com: inline thank-you</figcaption></figure>
+<figure><a href="assets/shots/www.davischevrolet.com.jpg"><img src="assets/shots/www.davischevrolet.com.jpg" alt="Page after submitting the inquiry on davischevrolet.com" loading="lazy"></a><figcaption><b>davischevrolet.com</b><br>DealerOn: modal thank-you</figcaption></figure>
+<figure><a href="assets/shots/www.pattypeckhonda.com.jpg"><img src="assets/shots/www.pattypeckhonda.com.jpg" alt="Page after submitting the inquiry on pattypeckhonda.com" loading="lazy"></a><figcaption><b>pattypeckhonda.com</b><br>DealerInspire: thank-you page</figcaption></figure>
+<figure><a href="assets/shots/www.keatinghonda.com.jpg"><img src="assets/shots/www.keatinghonda.com.jpg" alt="Page after submitting the inquiry on keatinghonda.com" loading="lazy"></a><figcaption><b>keatinghonda.com</b><br>Dealer eProcess: redirect to /thank-you/</figcaption></figure>
+<figure><a href="assets/shots/www.brunswicktoyota.com.jpg"><img src="assets/shots/www.brunswicktoyota.com.jpg" alt="Page after submitting the inquiry on brunswicktoyota.com" loading="lazy"></a><figcaption><b>brunswicktoyota.com</b><br>Custom site: thank-you page</figcaption></figure>
+  </div>
+  <p class="caption">One example per platform. Screenshots for all 23 confirmed sites are in the <a href="https://github.com/smAsifHossain/dealership-lead-tester/tree/main/evidence/confirmed-screenshots">evidence folder</a>.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="all">All sites</button>
+    <button role="tab" aria-selected="false" data-tab="initial">Initial set</button>
+    <button role="tab" aria-selected="false" data-tab="holdout">Holdout sets</button>
+  </div>
+<div class="metrics" data-tab="all">
+  <div class="metric"><div class="mv">31</div><div class="mk">Sites tested</div><div class="ms">real dealer websites</div></div>
+  <div class="metric"><div class="mv">23</div><div class="mk">Confirmed</div><div class="ms">dealer acknowledged the inquiry</div></div>
+  <div class="metric"><div class="mv">12</div><div class="mk">First-run confirmed</div><div class="ms">before any fixes for these sites</div></div>
+  <div class="metric"><div class="mv">0</div><div class="mk">LLM calls</div><div class="ms">rule-based at runtime</div></div>
+</div>
+<div class="metrics" data-tab="initial" hidden>
+  <div class="metric"><div class="mv">15</div><div class="mk">Sites tested</div><div class="ms">real dealer websites</div></div>
+  <div class="metric"><div class="mv">9</div><div class="mk">Confirmed</div><div class="ms">dealer acknowledged the inquiry</div></div>
+  <div class="metric"><div class="mv">1</div><div class="mk">First-run confirmed</div><div class="ms">before any fixes for these sites</div></div>
+  <div class="metric"><div class="mv">0</div><div class="mk">LLM calls</div><div class="ms">rule-based at runtime</div></div>
+</div>
+<div class="metrics" data-tab="holdout" hidden>
+  <div class="metric"><div class="mv">16</div><div class="mk">Sites tested</div><div class="ms">real dealer websites</div></div>
+  <div class="metric"><div class="mv">14</div><div class="mk">Confirmed</div><div class="ms">dealer acknowledged the inquiry</div></div>
+  <div class="metric"><div class="mv">11</div><div class="mk">First-run confirmed</div><div class="ms">before any fixes for these sites</div></div>
+  <div class="metric"><div class="mv">0</div><div class="mk">LLM calls</div><div class="ms">rule-based at runtime</div></div>
+</div>
+</section>
+
+<section class="card">
+  <h3>Results by test set</h3>
+  <p class="caption left">The initial 15 sites were used during development. The holdout sets were chosen afterwards and each was run once with the code as it stood at that point.</p>
+  <table>
+    <tr><th>Test set</th><th>Sites</th><th>Confirmed, first run</th><th>Confirmed, final</th></tr>
 <tr><td>Initial set</td><td>15</td><td>1</td><td>9</td></tr>
 <tr><td>Holdout 1</td><td>7</td><td>3</td><td>6</td></tr>
 <tr><td>Holdout 2</td><td>5</td><td>4</td><td>4</td></tr>
 <tr><td>Holdout 3</td><td>4</td><td>4</td><td>4</td></tr>
-</table>
+<tr class='total'><td>All sites</td><td>31</td><td>12</td><td>23</td></tr>
+  </table>
+</section>
 
-<h3>Every site</h3>
-<table class="sites">
-<tr><th>Dealer</th><th>Set</th><th>Result</th><th>What the site showed</th></tr>
-<tr><td>blackwellford.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank you! We have received your information and a representative will contact you shortly (<a href="assets/shots/www.blackwellford.com.jpg">screenshot</a>)</td></tr>
-<tr><td>classichondaofmidland.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank you for your submission. We&#x27;ll be in touch with you shortly (<a href="assets/shots/www.classichondaofmidland.com.jpg">screenshot</a>)</td></tr>
-<tr><td>deansellersford.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank you, your information has been received and a dealer representative will contact you soon! (<a href="assets/shots/www.deansellersford.com.jpg">screenshot</a>)</td></tr>
-<tr><td>delrayhonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank you! We have received your information and a representative will contact you shortly (<a href="assets/shots/www.delrayhonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>fisherhonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank-you page /thank-you-for-submitting-your-more-info-and-pricing-option-request/ (<a href="assets/shots/www.fisherhonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>folsomlakehonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank you! (<a href="assets/shots/www.folsomlakehonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>gardenstatehonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>An experienced Internet Manager will contact you shortly (<a href="assets/shots/www.gardenstatehonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>lindsaychevrolet.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Thank-you page /thankyou.aspx (<a href="assets/shots/www.lindsaychevrolet.com.jpg">screenshot</a>)</td></tr>
-<tr><td>tustintoyota.com</td><td>Initial set</td><td class="ok">Confirmed</td><td>Your request has been sent (<a href="assets/shots/www.tustintoyota.com.jpg">screenshot</a>)</td></tr>
-<tr><td>galpinhonda.com</td><td>Initial set</td><td>Sent, not confirmed</td><td>The submit was triggered but no request reached a form handler and no confirmation appeared (only analytics requests were sent)</td></tr>
-<tr><td>hendrickhondava.com</td><td>Initial set</td><td>Sent, not confirmed</td><td>Submitted, but no confirmation appeared</td></tr>
-<tr><td>hondaoffortworth.com</td><td>Initial set</td><td>Rejected</td><td>Validation error: That email address is already in use. Please sign in or choose another email.</td></tr>
-<tr><td>showcasehonda.com</td><td>Initial set</td><td>Rejected</td><td>Validation error: That email address is already in use. Please sign in or choose another email.</td></tr>
-<tr><td>autoparkhonda.com</td><td>Initial set</td><td>Blocked</td><td>Akamai bot wall (HTTP 200, title &#x27;Access Denied&#x27;)</td></tr>
-<tr><td>tirapelliford.com</td><td>Initial set</td><td>Error</td><td>Site unreachable: ERR_HTTP_RESPONSE_CODE_FAILURE at http://tirapelliford.com/</td></tr>
-<tr><td>bobutterkia.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td>Thank you for your message! (<a href="assets/shots/www.bobutterkia.com.jpg">screenshot</a>)</td></tr>
-<tr><td>cioccafordofyork.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td>We have received your information and a representative will contact you shortly (<a href="assets/shots/www.cioccafordofyork.com.jpg">screenshot</a>)</td></tr>
-<tr><td>fordofclermont.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td>Thank You For Your Interest (<a href="assets/shots/www.fordofclermont.com.jpg">screenshot</a>)</td></tr>
-<tr><td>napletonkia.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td>We have received your information and a representative will contact you shortly (<a href="assets/shots/www.napletonkia.com.jpg">screenshot</a>)</td></tr>
-<tr><td>suntrupfordkirkwood.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td>An experienced Internet Manager will contact you shortly (<a href="assets/shots/www.suntrupfordkirkwood.com.jpg">screenshot</a>)</td></tr>
-<tr><td>wildehonda.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td>We have received your information and a representative will contact you shortly (<a href="assets/shots/www.wildehonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>phillongkia.com</td><td>Holdout 1</td><td>Sent, not confirmed</td><td>The form posted to the dealer (HTTP 200 from /form/confirm.htm) but no confirmation text appeared</td></tr>
-<tr><td>brunswicktoyota.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td>A I-95 Toyota of Brunswick team member will be in touch with you shortly (<a href="assets/shots/www.brunswicktoyota.com.jpg">screenshot</a>)</td></tr>
-<tr><td>davischevrolet.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td>An Experienced Internet Manager Will Contact You Shortly (<a href="assets/shots/www.davischevrolet.com.jpg">screenshot</a>)</td></tr>
-<tr><td>keatinghonda.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td>Thank you, test!!! (redirected to /thank-you/) (<a href="assets/shots/www.keatinghonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>lonestar-chevrolet.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td>Thank you! We have received your information and a representative will contact you shortly (<a href="assets/shots/www.lonestar-chevrolet.com.jpg">screenshot</a>)</td></tr>
-<tr><td>greenwayhyundaiorlando.com</td><td>Holdout 2</td><td>No form found</td><td>No usable inquiry form found on the vehicle page</td></tr>
-<tr><td>auburnhonda.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td>Thank-you page /thank-you-for-your-interest/ (<a href="assets/shots/www.auburnhonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>bergerchevy.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td>Thank You For Your Inquiry (<a href="assets/shots/www.bergerchevy.com.jpg">screenshot</a>)</td></tr>
-<tr><td>pattypeckhonda.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td>Thank You For Submitting Your Pricing Request (<a href="assets/shots/www.pattypeckhonda.com.jpg">screenshot</a>)</td></tr>
-<tr><td>toyotaofnorthcharlotte.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td>Thank-you page /thank-you-for-your-interest/ Thank You For Your Interest (<a href="assets/shots/www.toyotaofnorthcharlotte.com.jpg">screenshot</a>)</td></tr>
-</table>
-<p class="small">"Sent, not confirmed" means the form was submitted but no thank-you message appeared. On hendrickhondava.com, the request first logged as the form post turned out to be a tracking beacon, so that one is only known to have been submitted.</p>
+<section class="card">
+  <h3>Every site</h3>
+  <table class="sites">
+    <tr><th>Dealer</th><th>Set</th><th>Result</th><th>What the site showed</th></tr>
+<tr><td>blackwellford.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank you! We have received your information and a representative will contact you shortly <a href="assets/shots/www.blackwellford.com.jpg">[screenshot]</a></td></tr>
+<tr><td>classichondaofmidland.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank you for your submission. We&#x27;ll be in touch with you shortly <a href="assets/shots/www.classichondaofmidland.com.jpg">[screenshot]</a></td></tr>
+<tr><td>deansellersford.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank you, your information has been received and a dealer representative will contact you soon! <a href="assets/shots/www.deansellersford.com.jpg">[screenshot]</a></td></tr>
+<tr><td>delrayhonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank you! We have received your information and a representative will contact you shortly <a href="assets/shots/www.delrayhonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>fisherhonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank-you page /thank-you-for-submitting-your-more-info-and-pricing-option-request/ <a href="assets/shots/www.fisherhonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>folsomlakehonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank you! <a href="assets/shots/www.folsomlakehonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>gardenstatehonda.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>An experienced Internet Manager will contact you shortly <a href="assets/shots/www.gardenstatehonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>lindsaychevrolet.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Thank-you page /thankyou.aspx <a href="assets/shots/www.lindsaychevrolet.com.jpg">[screenshot]</a></td></tr>
+<tr><td>tustintoyota.com</td><td>Initial set</td><td class="ok">Confirmed</td><td class='det'>Your request has been sent <a href="assets/shots/www.tustintoyota.com.jpg">[screenshot]</a></td></tr>
+<tr><td>galpinhonda.com</td><td>Initial set</td><td>Sent, not confirmed</td><td class='det'>The submit was triggered but no request reached a form handler and no confirmation appeared (only analytics requests were sent)</td></tr>
+<tr><td>hendrickhondava.com</td><td>Initial set</td><td>Sent, not confirmed</td><td class='det'>Submitted, but no confirmation appeared</td></tr>
+<tr><td>hondaoffortworth.com</td><td>Initial set</td><td>Rejected</td><td class='det'>Validation error: That email address is already in use. Please sign in or choose another email.</td></tr>
+<tr><td>showcasehonda.com</td><td>Initial set</td><td>Rejected</td><td class='det'>Validation error: That email address is already in use. Please sign in or choose another email.</td></tr>
+<tr><td>autoparkhonda.com</td><td>Initial set</td><td>Blocked</td><td class='det'>Akamai bot wall (HTTP 200, title &#x27;Access Denied&#x27;)</td></tr>
+<tr><td>tirapelliford.com</td><td>Initial set</td><td>Error</td><td class='det'>Site unreachable: ERR_HTTP_RESPONSE_CODE_FAILURE at http://tirapelliford.com/</td></tr>
+<tr><td>bobutterkia.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td class='det'>Thank you for your message! <a href="assets/shots/www.bobutterkia.com.jpg">[screenshot]</a></td></tr>
+<tr><td>cioccafordofyork.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td class='det'>We have received your information and a representative will contact you shortly <a href="assets/shots/www.cioccafordofyork.com.jpg">[screenshot]</a></td></tr>
+<tr><td>fordofclermont.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td class='det'>Thank You For Your Interest <a href="assets/shots/www.fordofclermont.com.jpg">[screenshot]</a></td></tr>
+<tr><td>napletonkia.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td class='det'>We have received your information and a representative will contact you shortly <a href="assets/shots/www.napletonkia.com.jpg">[screenshot]</a></td></tr>
+<tr><td>suntrupfordkirkwood.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td class='det'>An experienced Internet Manager will contact you shortly <a href="assets/shots/www.suntrupfordkirkwood.com.jpg">[screenshot]</a></td></tr>
+<tr><td>wildehonda.com</td><td>Holdout 1</td><td class="ok">Confirmed</td><td class='det'>We have received your information and a representative will contact you shortly <a href="assets/shots/www.wildehonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>phillongkia.com</td><td>Holdout 1</td><td>Sent, not confirmed</td><td class='det'>The form posted to the dealer (HTTP 200 from /form/confirm.htm) but no confirmation text appeared</td></tr>
+<tr><td>brunswicktoyota.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td class='det'>A I-95 Toyota of Brunswick team member will be in touch with you shortly <a href="assets/shots/www.brunswicktoyota.com.jpg">[screenshot]</a></td></tr>
+<tr><td>davischevrolet.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td class='det'>An Experienced Internet Manager Will Contact You Shortly <a href="assets/shots/www.davischevrolet.com.jpg">[screenshot]</a></td></tr>
+<tr><td>keatinghonda.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td class='det'>Thank you, test!!! (redirected to /thank-you/) <a href="assets/shots/www.keatinghonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>lonestar-chevrolet.com</td><td>Holdout 2</td><td class="ok">Confirmed</td><td class='det'>Thank you! We have received your information and a representative will contact you shortly <a href="assets/shots/www.lonestar-chevrolet.com.jpg">[screenshot]</a></td></tr>
+<tr><td>greenwayhyundaiorlando.com</td><td>Holdout 2</td><td>No form found</td><td class='det'>No usable inquiry form found on the vehicle page</td></tr>
+<tr><td>auburnhonda.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td class='det'>Thank-you page /thank-you-for-your-interest/ <a href="assets/shots/www.auburnhonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>bergerchevy.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td class='det'>Thank You For Your Inquiry <a href="assets/shots/www.bergerchevy.com.jpg">[screenshot]</a></td></tr>
+<tr><td>pattypeckhonda.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td class='det'>Thank You For Submitting Your Pricing Request <a href="assets/shots/www.pattypeckhonda.com.jpg">[screenshot]</a></td></tr>
+<tr><td>toyotaofnorthcharlotte.com</td><td>Holdout 3</td><td class="ok">Confirmed</td><td class='det'>Thank-you page /thank-you-for-your-interest/ Thank You For Your Interest <a href="assets/shots/www.toyotaofnorthcharlotte.com.jpg">[screenshot]</a></td></tr>
+  </table>
+  <p class="caption left">"Sent, not confirmed" means the form was submitted but no confirmation appeared. On hendrickhondava.com the request first logged as the form post was later identified as a tracking beacon.</p>
+</section>
 
-<h2>How it works</h2>
-<ol>
-<li>Open the homepage, close cookie banners and pop-ups, detect the site platform and read the dealer's ZIP code.</li>
-<li>Score the homepage links to find the new-vehicle inventory page.</li>
-<li>Pick an in-stock new vehicle, using the VIN and the shape of the URL.</li>
-<li>Find the inquiry form on the vehicle page. It may be inline, behind a button, in a pop-up or inside an iframe.</li>
-<li>Fill in the test lead and submit once. This includes handling phone masks, date pickers and required checkboxes.</li>
-<li>Wait for a thank-you message, page or iframe, and record what happened.</li>
-</ol>
-
-<h2>The main problem: bot protection</h2>
-<p>The first run used Playwright's default settings, and only 1 of the 15 sites confirmed. Ten sites returned an Akamai or Cloudflare block page before the homepage even loaded.</p>
-<p>To find out why, I added a diagnose mode that loads each homepage with several clients and submits nothing. From the same laptop and network, the default automated browser was blocked, while a normally configured browser was not:</p>
-<table>
+<section class="card">
+  <h3>Bot protection: what each client received</h3>
+  <p class="caption left">The first run used Playwright's defaults and confirmed 1 of 15 sites; ten returned an Akamai or Cloudflare block page. A diagnose mode loaded each homepage with several clients from the same machine and network, submitting nothing. Only the automated-browser fingerprint was blocked, so the fix was a clean browser setup: the full browser build, a normal user agent and automation flags off. That loaded 9 of the 10 blocked homepages. CAPTCHAs are never solved or bypassed.</p>
+  <table>
 <tr><th>Client</th><th>delrayhonda</th><th>fisherhonda</th><th>galpinhonda</th><th>autoparkhonda</th></tr>
-<tr><td>Plain HTTP request</td><td>403 (block page)</td><td>403 (block page)</td><td>403 (block page)</td><td>403 (block page)</td></tr>
-<tr><td>HTTP, Chrome user agent</td><td>403 (block page)</td><td>403 (block page)</td><td>403 (block page)</td><td>403 (block page)</td></tr>
-<tr><td>Playwright defaults</td><td>403 (block page)</td><td>403 (block page)</td><td>403 (block page)</td><td>403 (block page)</td></tr>
-<tr><td>Clean browser setup</td><td>200</td><td>200</td><td>200</td><td>error</td></tr>
-<tr><td>Visible browser window</td><td>200</td><td>200</td><td>200</td><td>200 (block page)</td></tr>
-</table>
-<p>So the sites were reacting to the automation fingerprint, not to the IP address. I switched to the full browser build, with a normal user agent and the automation flags turned off. With no other change, 9 of the 10 blocked homepages loaded. autoparkhonda.com still blocks every automated browser, so it is reported as blocked. The tool never tries to solve CAPTCHAs.</p>
+<tr><td>Plain HTTP request</td><td>403 (blocked)</td><td>403 (blocked)</td><td>403 (blocked)</td><td>403 (blocked)</td></tr>
+<tr><td>HTTP, Chrome user agent</td><td>403 (blocked)</td><td>403 (blocked)</td><td>403 (blocked)</td><td>403 (blocked)</td></tr>
+<tr><td>Playwright defaults</td><td>403 (blocked)</td><td>403 (blocked)</td><td>403 (blocked)</td><td>403 (blocked)</td></tr>
+<tr class="total"><td>Clean browser setup</td><td>200</td><td>200</td><td>200</td><td>error</td></tr>
+<tr><td>Visible browser window</td><td>200</td><td>200</td><td>200</td><td>200 (blocked)</td></tr>
+  </table>
+</section>
 
-<h2>Running it</h2>
-<pre>py -3 -m venv .venv
+<section class="narrow" id="run">
+  <h2>Run it</h2>
+  <div class="code"><button class="copy" type="button" aria-label="Copy commands" title="Copy">Copy</button><pre id="cmds">py -3 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python -m playwright install chromium
-.venv\Scripts\python -m dealer_inquiry https://www.example-dealer.com</pre>
-<p>Setup details, the result codes and the known limitations are in the <a href="https://github.com/smAsifHossain/dealership-lead-tester#readme">README</a>.</p>
+
+.venv\Scripts\python -m dealer_inquiry https://www.example-dealer.com
+.venv\Scripts\python -m dealer_inquiry --batch my-sites.txt --no-trace</pre></div>
+</section>
+</main>
+
+<footer>
+  <p>This page's layout follows the <a href="https://nerfies.github.io/">Nerfies</a> project page.</p>
+  <p>Source code: <a href="https://github.com/smAsifHossain/dealership-lead-tester"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a></p>
+</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('.metrics').forEach(function (m) { m.hidden = m.dataset.tab !== b.dataset.tab; });
+  });
+});
+document.querySelector('.copy').addEventListener('click', function () {
+  navigator.clipboard.writeText(document.getElementById('cmds').textContent);
+  this.textContent = 'Copied';
+  var b = this; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+});
+</script>
 </body>
 </html>
