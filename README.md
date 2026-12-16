@@ -139,6 +139,14 @@ To check that fixes generalized rather than fitting the initial set, three group
 
 Unseen sites, first run: 11 of 16 confirmed. Every fix made after a holdout was a general rule, for example a new call-to-action phrase or handling of required radio groups, and none is specific to a site.
 
+## How results were checked
+
+- A result is based only on what happened after the submit button was clicked. Confirmation text that was already on the page beforehand is recorded first and does not count.
+- For every `CONFIRMED` run, the run record stores the confirmation text or thank-you URL, and I compared it with the screenshot taken after the submit. 21 of the 23 screenshots show the confirmation directly. On cioccafordofyork.com the message is above the visible part of the modal, and on lindsaychevrolet.com the thank-you iframe (`/thankyou.aspx` with a lead ID) had loaded but not yet rendered when the screenshot was taken. Both results are backed by the recorded text or URL.
+- For `SUBMITTED_UNCONFIRMED` runs, I checked the network log for a request to a dealer form handler. This is how the request first logged as the hendrickhondava.com form post was identified as a tracking beacon.
+- `BLOCKED` and `REJECTED` results record the block page title or the site's error message.
+- No result was changed by hand. The tables above are taken from the batch summaries in [`evidence/`](evidence/).
+
 ## Main blocker: bot protection on the homepage
 
 The first run used Playwright's default headless browser and confirmed 1 of 15 sites. Ten sites returned HTTP 403 from Akamai ("Access Denied") or Cloudflare ("Just a moment…") before the homepage loaded.
@@ -198,4 +206,15 @@ tests/          mock dealer sites and offline tests
 sites/          the dealer lists used for live testing
 evidence/       summaries, diagnostics and confirmation screenshots from live runs
 docs/           static project page served by GitHub Pages
+LICENSE         MIT license
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Author
+
+**S M Asif Hossain**  
+GitHub: [@smAsifHossain](https://github.com/smAsifHossain)  
+Project page: [smasifhossain.github.io/dealership-lead-tester](https://smasifhossain.github.io/dealership-lead-tester/)
