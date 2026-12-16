@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dealership Lead Tester</title>
+<meta name="description" content="A command-line tool that finds a new vehicle on a dealership website, submits a test inquiry from its details page, and verifies the dealer's confirmation.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <span class="brand">dealership-lead-tester</span>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#blocker">Bot protection</a>
+      <a href="#run">Run it</a>
+      <a class="gh" href="https://github.com/smAsifHossain/dealership-lead-tester">GitHub</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <h1>Automated test inquiries on dealership websites</h1>
+  <p class="lede">Give it a dealership homepage. It finds the new-vehicle inventory, opens a vehicle's details page, submits a test inquiry from that page, and reports whether the dealer confirmed receipt, with screenshots as proof. No per-site code and no AI calls at runtime.</p>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li><span class="n">1</span><h3>Homepage</h3><p>Loads the site, closes cookie banners and pop-ups, detects the website platform and reads the dealer's ZIP code.</p></li>
+    <li><span class="n">2</span><h3>Inventory</h3><p>Scores every link to find new-vehicle inventory, with fallbacks to common inventory paths.</p></li>
+    <li><span class="n">3</span><h3>Vehicle</h3><p>Picks an in-stock new vehicle by VIN and URL patterns, skipping cars that are sold or in transit.</p></li>
+    <li><span class="n">4</span><h3>Form</h3><p>Finds the inquiry form inline, behind a button, in a pop-up or inside an iframe, and classifies each field.</p></li>
+    <li><span class="n">5</span><h3>Submit</h3><p>Fills the test lead, handles phone masks, date pickers and required boxes, then submits once.</p></li>
+    <li><span class="n">6</span><h3>Verify</h3><p>Waits for a thank-you message, page or iframe, separates real form posts from tracking traffic, and records the evidence.</p></li>
+  </ol>
+  <p class="note">Every heuristic lives in one rules file. The same code runs on every dealer site; nothing about any dealer is hard-coded.</p>
+</section>
+
+<section id="results" class="wrap">
+  <h2>Live results</h2>
+  <p class="sub">31 real dealer websites. Each run sends at most one test inquiry. The holdout sets were not used during development and were each run once with the code as it stood.</p>
+
+  <figure class="chart-card">
+    <figcaption>
+      <h3>Confirmed inquiries by test set</h3>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw s1"></i>First run</span>
+        <span><i class="sw s2"></i>Final</span>
+      </div>
+    </figcaption>
+    <div id="chart" class="chart" role="img" aria-label="Confirmed inquiries per test set, first run compared with final result"></div>
+    <div id="tip" class="tip" role="status" hidden></div>
+  </figure>
+
+  <div class="filters" role="toolbar" aria-label="Filter results">
+    <div class="chips" id="chips"></div>
+    <select id="group" aria-label="Test set">
+      <option value="">All test sets</option>
+      <option>Initial set</option><option>Holdout 1</option><option>Holdout 2</option><option>Holdout 3</option>
+    </select>
+    <input id="q" type="search" placeholder="Search dealer or platform" aria-label="Search dealer or platform">
+  </div>
+  <div class="table-wrap">
+    <table id="table">
+      <thead><tr><th>Dealer</th><th>Test set</th><th>Platform</th><th>Result</th><th>What the site returned</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Select a row to see the confirmation screenshot and every attempt for that dealer.</p>
+</section>
+
+<section id="blocker" class="wrap">
+  <h2>The main blocker: bot protection</h2>
+  <div class="stack">
+    <div class="prose">
+      <p>The first run used the browser automation defaults and confirmed only <strong>1 of 15</strong> sites. Ten dealer sites answered with an Akamai or Cloudflare block page before the homepage even loaded.</p>
+      <p>Before changing anything, a diagnostic mode loaded each homepage with several clients, submitting nothing. From the same machine and network, the default automated browser was blocked while a normally configured browser was not. The block was reacting to the automation fingerprint, not the network.</p>
+      <p>The fix was a clean browser configuration: the full browser build, a standard user agent and automation flags turned off. Re-running the same sites with no other change loaded 9 of the 10 blocked homepages. One site still blocks every automated browser and is reported as blocked. CAPTCHAs are never solved or bypassed.</p>
+    </div>
+    <div>
+      <div class="table-wrap">
+        <table class="diag" id="diag"></table>
+      </div>
+      <p class="note">HTTP status returned by each client. Source: the tool's <code>--diagnose</code> output.</p>
+    </div>
+  </div>
+</section>
+
+<section id="run" class="wrap">
+  <h2>Run it</h2>
+  <pre><code>py -3 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m playwright install chromium
+
+.venv\Scripts\python -m dealer_inquiry https://www.example-dealer.com
+.venv\Scripts\python -m dealer_inquiry --batch my-sites.txt --no-trace</code></pre>
+  <p class="note">Each run writes step-by-step screenshots, a JSON record and the network activity of the submit to <code>runs/</code>. Full documentation is in the <a href="https://github.com/smAsifHossain/dealership-lead-tester#readme">README</a>.</p>
+</section>
+</main>
+
+<footer class="wrap foot">S M Asif Hossain · Built with Python and Playwright</footer>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <form method="dialog" class="d-close"><button aria-label="Close">Close</button></form>
+  <h3 id="d-title"></h3>
+  <p class="d-meta" id="d-meta"></p>
+  <div id="d-shot"></div>
+  <p class="d-note" id="d-note" hidden></p>
+  <h4>Attempts</h4>
+  <ol id="d-attempts" class="attempts"></ol>
+</dialog>
+
+<script src="data/results.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

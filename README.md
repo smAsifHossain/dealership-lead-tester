@@ -2,6 +2,8 @@
 
 Command-line tool that submits a test vehicle inquiry on a car dealership website and reports whether the dealer confirmed receipt.
 
+Project page with the live results: https://smasifhossain.github.io/dealership-lead-tester/
+
 Given only a dealership homepage URL, it:
 
 1. locates the new-vehicle inventory page,
@@ -195,4 +197,5 @@ dealer_inquiry/
 tests/          mock dealer sites and offline tests
 sites/          the dealer lists used for live testing
 evidence/       summaries, diagnostics and confirmation screenshots from live runs
+docs/           static project page served by GitHub Pages
 ```
