@@ -1,0 +1,35 @@
+{
+  "url": "https://www.fisherhonda.com",
+  "rows": [
+    {
+      "how": "plain HTTP, python-urllib UA",
+      "status": 403,
+      "title": "Attention Required! | Cloudflare",
+      "verdict": "BLOCKED (Cloudflare)"
+    },
+    {
+      "how": "plain HTTP, desktop Chrome UA",
+      "status": 403,
+      "title": "Dealer Website",
+      "verdict": "BLOCKED (HTTP 403)"
+    },
+    {
+      "how": "browser: baseline",
+      "status": null,
+      "title": "",
+      "verdict": "error: Error: BrowserType.launch: Executable doesn't exist at C:\\Users\\USER\\AppData\\Local\\ms-"
+    },
+    {
+      "how": "browser: clean",
+      "status": null,
+      "title": "",
+      "verdict": "error: Error: BrowserType.launch: Executable doesn't exist at C:\\Users\\USER\\AppData\\Local\\ms-"
+    },
+    {
+      "how": "browser: headed",
+      "status": null,
+      "title": "",
+      "verdict": "error: Error: BrowserType.launch: Executable doesn't exist at C:\\Users\\USER\\AppData\\Local\\ms-"
+    }
+  ]
+}

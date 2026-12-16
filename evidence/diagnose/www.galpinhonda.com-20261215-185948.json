@@ -1,0 +1,41 @@
+{
+  "url": "https://www.galpinhonda.com",
+  "rows": [
+    {
+      "how": "plain HTTP, python-urllib UA",
+      "status": 403,
+      "title": "Just a moment...",
+      "verdict": "BLOCKED (HTTP 403)"
+    },
+    {
+      "how": "plain HTTP, desktop Chrome UA",
+      "status": 403,
+      "title": "Just a moment...",
+      "verdict": "BLOCKED (HTTP 403)"
+    },
+    {
+      "how": "browser: baseline",
+      "status": 403,
+      "title": "Just a moment...",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "webdriver": true,
+      "verdict": "BLOCKED (Cloudflare)"
+    },
+    {
+      "how": "browser: clean",
+      "status": 200,
+      "title": "Honda Dealer New & Used Cars for Sale Near Me Los Angeles | Galpin Hon",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "webdriver": false,
+      "verdict": "OK"
+    },
+    {
+      "how": "browser: headed",
+      "status": 200,
+      "title": "Honda Dealer New & Used Cars for Sale Near Me Los Angeles | Galpin Hon",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "webdriver": false,
+      "verdict": "OK"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "url": "https://www.fisherhonda.com",
+  "rows": [
+    {
+      "how": "plain HTTP, python-urllib UA",
+      "status": 403,
+      "title": "Attention Required! | Cloudflare",
+      "verdict": "BLOCKED (Cloudflare)"
+    },
+    {
+      "how": "plain HTTP, desktop Chrome UA",
+      "status": 403,
+      "title": "Dealer Website",
+      "verdict": "BLOCKED (HTTP 403)"
+    },
+    {
+      "how": "browser: baseline",
+      "status": 403,
+      "title": "Attention Required! | Cloudflare",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "webdriver": true,
+      "verdict": "BLOCKED (Cloudflare)"
+    },
+    {
+      "how": "browser: clean",
+      "status": 200,
+      "title": "Fisher Honda | New, Used, CPO Honda | Denver - Boulder Honda Dealer",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "webdriver": false,
+      "verdict": "OK"
+    },
+    {
+      "how": "browser: headed",
+      "status": 200,
+      "title": "Fisher Honda | New, Used, CPO Honda | Denver - Boulder Honda Dealer",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "webdriver": false,
+      "verdict": "OK"
+    }
+  ]
+}

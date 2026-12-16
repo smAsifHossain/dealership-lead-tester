@@ -1,0 +1,8 @@
+# Holdout set 1: not used during development, run once
+https://www.phillongkia.com
+https://www.cioccafordofyork.com
+https://www.suntrupfordkirkwood.com
+https://www.fordofclermont.com
+https://www.wildehonda.com
+https://www.napletonkia.com
+https://www.bobutterkia.com

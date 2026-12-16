@@ -1,0 +1,5 @@
+# Holdout set 3: not used during development, run once
+https://www.pattypeckhonda.com
+https://www.bergerchevy.com
+https://www.toyotaofnorthcharlotte.com
+https://www.auburnhonda.com

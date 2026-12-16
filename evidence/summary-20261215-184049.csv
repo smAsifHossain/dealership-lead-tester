@@ -1,0 +1,19 @@
+input_url,result,platform,dealer_zip,inventory_url,vehicle_url,confirmation_text,reason,evidence_dir
+https://www.hendrickhondava.com,BLOCKED,,,,,,"homepage: Akamai bot wall (HTTP 403, title 'Access Denied')",runs\www.hendrickhondava.com-20261215-183445
+https://www.galpinhonda.com,BLOCKED,,,,,,"homepage: Cloudflare bot wall (HTTP 403, title 'Just a moment...')",runs\www.galpinhonda.com-20261215-183451
+https://www.folsomlakehonda.com,BLOCKED,,,,,,"homepage: Cloudflare bot wall (HTTP 403, title 'Just a moment...')",runs\www.folsomlakehonda.com-20261215-183505
+https://www.hondaoffortworth.com,BLOCKED,,,,,,"homepage: Akamai bot wall (HTTP 403, title 'Access Denied')",runs\www.hondaoffortworth.com-20261215-183520
+https://www.autoparkhonda.com,BLOCKED,,,,,,"homepage: Akamai bot wall (HTTP 403, title 'Access Denied')",runs\www.autoparkhonda.com-20261215-183524
+https://www.showcasehonda.com,BLOCKED,,,,,,"homepage: Akamai bot wall (HTTP 403, title 'Access Denied')",runs\www.showcasehonda.com-20261215-183527
+https://www.gardenstatehonda.com,SUBMITTED_UNCONFIRMED,DealerInspire,07012,https://www.gardenstatehonda.com/searchnew.aspx,https://www.gardenstatehonda.com/new-Clifton-2026-Honda-Civic-LX-2HGFE2F28TH641771,,the form posted (200 from https://c2.orb.ee/collect) but no confirmation text appeared,runs\www.gardenstatehonda.com-20261215-183530
+https://www.fisherhonda.com,BLOCKED,,,,,,"homepage: Cloudflare bot wall (HTTP 403, title 'Attention Required! | Cloudflare')",runs\www.fisherhonda.com-20261215-183714
+https://www.classichondaofmidland.com,NO_FORM,unknown,79703,https://classichondaofmidland.com/sale/honda-midland-tx,https://classichondaofmidland.com/for-sale/honda-prologue-touring-midland-tx/2026-honda-prologue-touring-3gpkhxrj1ts513551,,no usable inquiry form found on the vehicle page,runs\www.classichondaofmidland.com-20261215-183717
+https://www.delrayhonda.com,BLOCKED,,,,,,"homepage: Akamai bot wall (HTTP 403, title 'Access Denied')",runs\www.delrayhonda.com-20261215-183810
+https://www.tustintoyota.com,BLOCKED,,,,,,"homepage: Cloudflare bot wall (HTTP 403, title 'Attention Required! | Cloudflare')",runs\www.tustintoyota.com-20261215-183813
+https://www.lindsaychevrolet.com,SUBMITTED_UNCONFIRMED,DealerOn,22191,https://www.lindsaychevrolet.com/chevy-dealership-woodbridge-va.html,https://www.lindsaychevrolet.com/new-Woodbridge-2026-Chevrolet-Colorado-LT-1GCPTCEK6T1118781,,the form posted (200 from https://sqs.us-east-1.amazonaws.com/505055843994/prod_analytics) but no confirmation text appeared,runs\www.lindsaychevrolet.com-20261215-183816
+https://www.tirapelliford.com,ERROR,,,,,,"Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://www.tirapelliford.com/
+Call log:
+  - navigating to ""https://www.tirapelliford.com/"", waiting until ""domcontentloaded""
+",runs\www.tirapelliford.com-20261215-183947
+https://www.blackwellford.com,BLOCKED,,,,,,"homepage: Akamai bot wall (HTTP 403, title 'Access Denied')",runs\www.blackwellford.com-20261215-183949
+https://www.deansellersford.com,CONFIRMED,Team Velocity,48084,"https://www.sellersford.com/inventory/new/ford/mustang-mach-e,f-150-lightning?paymenttype=cash&intransit=true&instock=true&inproduction=true",https://www.sellersford.com/viewdetails/new/3fmtk1su5tma30329/2026-ford-mustang-mach-e-sport-utility?type=cash,"Thank you, your information has been received and a dealer representative will contact you soon!",,runs\www.deansellersford.com-20261215-183952

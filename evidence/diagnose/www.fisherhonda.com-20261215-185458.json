@@ -1,0 +1,37 @@
+{
+  "url": "https://www.fisherhonda.com",
+  "rows": [
+    {
+      "how": "plain HTTP, python-urllib UA",
+      "status": 403,
+      "title": "Attention Required! | Cloudflare",
+      "verdict": "BLOCKED (Cloudflare)"
+    },
+    {
+      "how": "plain HTTP, desktop Chrome UA",
+      "status": 403,
+      "title": "Dealer Website",
+      "verdict": "BLOCKED (HTTP 403)"
+    },
+    {
+      "how": "browser: baseline",
+      "status": 403,
+      "title": "Attention Required! | Cloudflare",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "webdriver": true,
+      "verdict": "BLOCKED (Cloudflare)"
+    },
+    {
+      "how": "browser: clean",
+      "status": null,
+      "title": "",
+      "verdict": "error: Error: BrowserType.launch: spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\USER\\AppDa"
+    },
+    {
+      "how": "browser: headed",
+      "status": null,
+      "title": "",
+      "verdict": "error: Error: BrowserType.launch: spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\USER\\AppDa"
+    }
+  ]
+}

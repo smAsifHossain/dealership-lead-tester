@@ -1,0 +1,6 @@
+# Holdout set 2: not used during development, run once
+https://www.lonestar-chevrolet.com
+https://www.davischevrolet.com
+https://www.greenwayhyundaiorlando.com
+https://www.keatinghonda.com
+https://www.brunswicktoyota.com
